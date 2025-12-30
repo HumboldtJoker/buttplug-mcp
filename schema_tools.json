@@ -4,9 +4,204 @@
   "result": {
     "tools": [
       {
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "description": "Returns all actuators and sensors supported by device: vibrators, linear actuators, rotators, and their step counts",
+        "inputSchema": {
+          "properties": {
+            "id": {
+              "description": "Device ID to query, sourced from `/devices`",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "type": "object"
+        },
+        "name": "device_capabilities"
+      },
+      {
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "description": "Controls linear actuator (air pump/contraction) on device. Moves to target position over specified duration.",
+        "inputSchema": {
+          "properties": {
+            "actuator": {
+              "description": "Linear actuator number, defaults to 0",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "duration_ms": {
+              "description": "Movement duration in milliseconds",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "id": {
+              "description": "Device ID to control, sourced from `/devices`",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "position": {
+              "description": "Target position from 0.0 (contracted) to 1.0 (extended)",
+              "pattern": "^(0(\\.\\d+)?|1(\\.0+)?)$",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "position",
+            "duration_ms"
+          ],
+          "type": "object"
+        },
+        "name": "device_linear"
+      },
+      {
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "description": "Executes a pattern sequence on the device. Each step specifies intensity and duration. Supports both vibration and linear patterns.",
+        "inputSchema": {
+          "properties": {
+            "actuator": {
+              "description": "Motor/actuator number, defaults to 0",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "id": {
+              "description": "Device ID to control, sourced from `/devices`",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "pattern": {
+              "description": "Array of pattern steps. Each step is [intensity (0.0-1.0), duration_ms]. Example: [[0.5, 200], [1.0, 300], [0.0, 100]]",
+              "type": "array"
+            },
+            "pattern_type": {
+              "description": "Type of pattern: 'vibrate' for vibration motor, 'linear' for linear actuator",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "pattern_type",
+            "pattern"
+          ],
+          "type": "object"
+        },
+        "name": "device_pattern"
+      },
+      {
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "description": "Reads sensor data from the device. Supported sensors: 'battery' (charge level 0.0-1.0), 'rssi' (signal strength in dB)",
+        "inputSchema": {
+          "properties": {
+            "id": {
+              "description": "Device ID to query, sourced from `/devices`",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "sensor_type": {
+              "description": "Type of sensor to read: 'battery' or 'rssi'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "sensor_type"
+          ],
+          "type": "object"
+        },
+        "name": "device_read_sensor"
+      },
+      {
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "description": "Controls rotation on devices that support it. Sets rotation speed and direction.",
+        "inputSchema": {
+          "properties": {
+            "clockwise": {
+              "description": "Rotation direction: true for clockwise, false for counter-clockwise. Defaults to true.",
+              "type": "boolean"
+            },
+            "id": {
+              "description": "Device ID to control, sourced from `/devices`",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "rotator": {
+              "description": "Rotator number, defaults to 0",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            },
+            "speed": {
+              "description": "Rotation speed from 0.0 (stopped) to 1.0 (maximum)",
+              "pattern": "^(0(\\.\\d+)?|1(\\.0+)?)$",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "speed"
+          ],
+          "type": "object"
+        },
+        "name": "device_rotate"
+      },
+      {
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
+        "description": "Immediately stops all actions on the device (vibration, rotation, linear movement)",
+        "inputSchema": {
+          "properties": {
+            "id": {
+              "description": "Device ID to stop, sourced from `/devices`",
+              "pattern": "^[0-9]*$",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "type": "object"
+        },
+        "name": "device_stop"
+      },
+      {
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true
+        },
         "description": "Vibrates device by `id`, selecting `strength` and optional `motor`",
         "inputSchema": {
-          "type": "object",
           "properties": {
             "id": {
               "description": "Device ID to query, sourced from `/devices`",
@@ -27,7 +222,8 @@
           "required": [
             "id",
             "strength"
-          ]
+          ],
+          "type": "object"
         },
         "name": "device_vibrate"
       }
